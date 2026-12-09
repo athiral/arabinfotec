@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2ebe6"/>
+      <stop offset="100%" stop-color="#dfd0cc"/>
+    </linearGradient>
+    <linearGradient id="bottleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c38ea2"/>
+      <stop offset="100%" stop-color="#7c5674"/>
+    </linearGradient>
+    <filter id="deviceShadow" x="60" y="30" width="680" height="460" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#35252d" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#bg2)"/>
+  <circle cx="130" cy="110" r="110" fill="#ffffff" fill-opacity="0.4"/>
+  <circle cx="680" cy="430" r="130" fill="#62508f" fill-opacity="0.09"/>
+
+  <!-- Left Tablet / Desktop View -->
+  <g filter="url(#deviceShadow)">
+    <rect x="86" y="70" width="420" height="360" rx="18" fill="#ffffff"/>
+    <rect x="108" y="92" width="376" height="316" rx="10" fill="#faf7f5"/>
+    <!-- Product Hero -->
+    <rect x="128" y="112" width="166" height="276" rx="10" fill="#ede3de"/>
+    <!-- Minimalist Serum Bottle Illustration -->
+    <rect x="184" y="170" width="54" height="128" rx="16" fill="url(#bottleGrad)"/>
+    <rect x="197" y="142" width="28" height="28" rx="4" fill="#3a2f43"/>
+    <rect x="206" y="130" width="10" height="14" rx="3" fill="#b65a86"/>
+    <rect x="194" y="212" width="34" height="44" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+    <circle cx="211" cy="234" r="8" fill="#b65a86" fill-opacity="0.4"/>
+
+    <!-- Product Details -->
+    <text x="314" y="138" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#a16a91">CURATED FOR YOU</text>
+    <text x="314" y="170" font-family="Manrope, sans-serif" font-size="24" font-weight="800" fill="#2a243b">Thoughtful</text>
+    <text x="314" y="198" font-family="Manrope, sans-serif" font-size="24" font-weight="800" fill="#2a243b">by design.</text>
+    <text x="314" y="228" font-family="Manrope, sans-serif" font-size="16" font-weight="800" fill="#62508f">AED 240</text>
+    <rect x="314" y="246" width="144" height="1" fill="#e5dce0"/>
+    <rect x="314" y="264" width="144" height="8" rx="4" fill="#ddd2d7"/>
+    <rect x="314" y="280" width="112" height="8" rx="4" fill="#ddd2d7"/>
+    <rect x="314" y="308" width="144" height="36" rx="6" fill="#2a243b"/>
+    <text x="386" y="330" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Add to Cart  →</text>
+    <rect x="314" y="354" width="144" height="28" rx="6" fill="#ffffff" stroke="#dfd6da"/>
+    <text x="386" y="372" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#5e5768">Express Apple Pay</text>
+  </g>
+
+  <!-- Right Floating Mobile Checkout -->
+  <g filter="url(#deviceShadow)">
+    <rect x="470" y="106" width="236" height="368" rx="26" fill="#231f3a"/>
+    <rect x="482" y="118" width="212" height="344" rx="18" fill="#ffffff"/>
+    <rect x="556" y="126" width="64" height="8" rx="4" fill="#ece7f0"/>
+
+    <text x="502" y="162" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#231f3a">Fast Checkout</text>
+    <rect x="502" y="178" width="172" height="58" rx="10" fill="#f6f3f8"/>
+    <rect x="514" y="190" width="34" height="34" rx="7" fill="#dfc4ce"/>
+    <rect x="558" y="194" width="74" height="8" rx="4" fill="#2a243b"/>
+    <rect x="558" y="208" width="46" height="7" rx="3.5" fill="#9a6c9a"/>
+
+    <rect x="502" y="250" width="172" height="40" rx="8" fill="#faf8fb" stroke="#e7e0ec"/>
+    <circle cx="520" cy="270" r="6" fill="#6d9d7e"/>
+    <text x="534" y="273.5" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#3a334e">Same-day Dubai delivery</text>
+
+    <rect x="502" y="304" width="172" height="40" rx="8" fill="#faf8fb" stroke="#e7e0ec"/>
+    <circle cx="520" cy="324" r="6" fill="#62508f"/>
+    <text x="534" y="327.5" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#3a334e">Encrypted Payment</text>
+
+    <line x1="502" y1="364" x2="674" y2="364" stroke="#eee8f2"/>
+    <text x="502" y="388" font-family="DM Sans, sans-serif" font-size="11" fill="#6c667a">Total</text>
+    <text x="674" y="388" text-anchor="end" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#231f3a">AED 240.00</text>
+
+    <rect x="502" y="404" width="172" height="40" rx="10" fill="#b65a86"/>
+    <text x="588" y="428" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Complete Order ✓</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2edf6"/>
+      <stop offset="100%" stop-color="#dfd2e6"/>
+    </linearGradient>
+    <linearGradient id="heroBanner1" x1="120" y1="90" x2="680" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a2444"/>
+      <stop offset="100%" stop-color="#5d487e"/>
+    </linearGradient>
+    <linearGradient id="dressCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cfaec2"/>
+      <stop offset="100%" stop-color="#efe3ea"/>
+    </linearGradient>
+    <filter id="frameShadow" x="50" y="36" width="700" height="450" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#281d38" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#bg1)"/>
+  <circle cx="690" cy="85" r="120" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="90" cy="450" r="140" fill="#b65a86" fill-opacity="0.1"/>
+
+  <g filter="url(#frameShadow)">
+    <rect x="76" y="54" width="648" height="412" rx="14" fill="#ffffff"/>
+    <!-- Browser Bar -->
+    <rect x="76" y="54" width="648" height="34" rx="14" fill="#f7f5f9"/>
+    <rect x="76" y="74" width="648" height="14" fill="#f7f5f9"/>
+    <circle cx="102" cy="71" r="5" fill="#d9cedf"/>
+    <circle cx="118" cy="71" r="5" fill="#d9cedf"/>
+    <circle cx="134" cy="71" r="5" fill="#d9cedf"/>
+    <rect x="275" y="63" width="250" height="16" rx="8" fill="#ebe6f0"/>
+    <text x="400" y="74" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" font-weight="600" fill="#7c7390">atelier-dubai.ae</text>
+
+    <!-- Store Nav -->
+    <text x="108" y="114" font-family="Manrope, sans-serif" font-size="14" font-weight="800" fill="#231f3a">ATELIER</text>
+    <text x="270" y="113" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#6b647c">New In</text>
+    <text x="330" y="113" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#6b647c">Collections</text>
+    <text x="410" y="113" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#6b647c">Lookbook</text>
+    <rect x="628" y="100" width="64" height="22" rx="11" fill="#231f3a"/>
+    <text x="660" y="114.5" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Bag (2)</text>
+
+    <!-- Editorial Split Hero -->
+    <rect x="108" y="134" width="584" height="190" rx="10" fill="url(#heroBanner1)"/>
+    <text x="142" y="180" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2" fill="#e4a9be">SEASONAL EDIT • DUBAI</text>
+    <text x="142" y="218" font-family="Manrope, sans-serif" font-size="30" font-weight="800" fill="#ffffff">Find your</text>
+    <text x="142" y="252" font-family="Manrope, sans-serif" font-size="30" font-weight="800" fill="#ffffff">next favourite.</text>
+    <rect x="142" y="274" width="118" height="26" rx="4" fill="#ffffff"/>
+    <text x="201" y="290.5" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#2a2444">Explore Store ↗</text>
+
+    <!-- Arch Product Visual on Right -->
+    <path d="M510 324V198C510 165 537 138 570 138C603 138 630 165 630 198V324H510Z" fill="url(#dressCard)"/>
+    <circle cx="570" cy="212" r="32" fill="#ffffff" fill-opacity="0.45"/>
+    <rect x="546" y="256" width="48" height="68" rx="24" fill="#62508f" fill-opacity="0.35"/>
+
+    <!-- Product Grid Bottom -->
+    <rect x="108" y="340" width="182" height="106" rx="8" fill="#f7f5f9"/>
+    <rect x="120" y="352" width="68" height="82" rx="6" fill="#e5d7e8"/>
+    <rect x="200" y="362" width="72" height="9" rx="4.5" fill="#2a2444"/>
+    <rect x="200" y="378" width="48" height="8" rx="4" fill="#b65a86"/>
+    <rect x="200" y="406" width="58" height="18" rx="9" fill="#ffffff" stroke="#ded6e6"/>
+
+    <rect x="309" y="340" width="182" height="106" rx="8" fill="#f7f5f9"/>
+    <rect x="321" y="352" width="68" height="82" rx="6" fill="#ebd6dc"/>
+    <rect x="401" y="362" width="72" height="9" rx="4.5" fill="#2a2444"/>
+    <rect x="401" y="378" width="42" height="8" rx="4" fill="#b65a86"/>
+    <rect x="401" y="406" width="58" height="18" rx="9" fill="#ffffff" stroke="#ded6e6"/>
+
+    <rect x="510" y="340" width="182" height="106" rx="8" fill="#f7f5f9"/>
+    <rect x="522" y="352" width="68" height="82" rx="6" fill="#d9d2e9"/>
+    <rect x="602" y="362" width="72" height="9" rx="4.5" fill="#2a2444"/>
+    <rect x="602" y="378" width="52" height="8" rx="4" fill="#b65a86"/>
+    <rect x="602" y="406" width="58" height="18" rx="9" fill="#ffffff" stroke="#ded6e6"/>
+  </g>
+</svg>

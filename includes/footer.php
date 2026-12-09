@@ -178,6 +178,9 @@ $base_url = isset($base_url) ? $base_url : '';
      <a href="<?php echo $base_url; ?>work">
       Our work
      </a>
+     <a href="<?php echo $base_url; ?>blog">
+      Blog
+     </a>
      <a href="<?php echo $base_url; ?>contact">
       Contact
      </a>
