@@ -43,7 +43,7 @@ require_once __DIR__ . '/includes/header.php';
     $related_posts = array_slice($related_posts, 0, 3);
 ?>
             <article>
-                <header class="blog-article-hero wrap">
+                <div class="blog-article-hero wrap">
                     <a class="blog-back-link" href="blog">
                         <span aria-hidden="true">&larr;</span> Back to all articles
                     </a>
@@ -58,7 +58,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                     <h1><?php echo htmlspecialchars($active_post['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
                     <p class="blog-article-lead"><?php echo htmlspecialchars($active_post['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
-                </header>
+                </div>
 
                 <div class="blog-article-cover wrap">
                     <img
@@ -192,36 +192,16 @@ require_once __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <section class="blog-list-section wrap">
-                <div class="blog-toolbar">
-                    <div class="filters" role="group" aria-label="Filter articles by category">
-                        <button type="button" class="active" data-blog-filter="all" aria-pressed="true">All articles</button>
-                        <?php foreach ($blog_categories as $cat_key => $cat_name): ?>
-                            <button type="button" data-blog-filter="<?php echo htmlspecialchars($cat_key, ENT_QUOTES, 'UTF-8'); ?>" aria-pressed="false">
-                                <?php echo htmlspecialchars($cat_name, ENT_QUOTES, 'UTF-8'); ?>
-                            </button>
-                        <?php endforeach; ?>
-                    </div>
-                    <div class="blog-search">
-                        <label class="sr-only" for="blog-search">Search articles</label>
-                        <input id="blog-search" type="search" placeholder="Search articles..." autocomplete="off" />
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    </div>
-                </div>
-
                 <p id="blog-count" class="result-count" role="status"><?php echo $total_posts; ?> articles</p>
 
                 <div class="blog-grid" id="blog-grid">
                     <?php foreach ($blog_posts as $post):
                         $is_featured = !empty($post['featured']);
-                        $search_blob = strtolower($post['title'] . ' ' . $post['excerpt'] . ' ' . $post['category_label'] . ' ' . $post['author']);
+                        if ($is_featured) continue;
                     ?>
                         <a
                             class="blog-card"
-                            data-blog-category="<?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?>"
-                            data-blog-featured="<?php echo $is_featured ? 'true' : 'false'; ?>"
-                            data-blog-search="<?php echo htmlspecialchars($search_blob, ENT_QUOTES, 'UTF-8'); ?>"
                             href="blog?post=<?php echo urlencode($post['slug']); ?>"
-                            <?php echo $is_featured ? 'hidden' : ''; ?>
                         >
                             <div class="blog-card-image">
                                 <img
@@ -246,14 +226,6 @@ require_once __DIR__ . '/includes/header.php';
                         </a>
                     <?php endforeach; ?>
                 </div>
-
-                <div class="blog-empty" id="blog-empty" hidden>
-                    <h3>No matching articles found</h3>
-                    <p>Try a different keyword or reset the category filter to view all articles.</p>
-                    <button type="button" class="button" id="blog-reset-btn">
-                        Show all articles <span aria-hidden="true">&nearrow;</span>
-                    </button>
-                </div>
             </section>
 
             <section class="cta-band">
@@ -267,90 +239,4 @@ require_once __DIR__ . '/includes/header.php';
             </section>
 <?php endif; ?>
 
-<?php
-if ($active_post === null) {
-    $extra_scripts = <<<'HTML'
-<script>
-(function () {
-  var filterBtns = document.querySelectorAll('[data-blog-filter]');
-  var cards = document.querySelectorAll('.blog-card[data-blog-category]');
-  var featuredCard = document.getElementById('blog-featured-card');
-  var searchInput = document.getElementById('blog-search');
-  var countEl = document.getElementById('blog-count');
-  var emptyEl = document.getElementById('blog-empty');
-  var resetBtn = document.getElementById('blog-reset-btn');
-
-  if (!cards.length) return;
-
-  var activeFilter = 'all';
-  var searchTerm = '';
-
-  function updateBlogList() {
-    var defaultView = activeFilter === 'all' && searchTerm === '';
-    if (featuredCard) {
-      featuredCard.hidden = !defaultView;
-    }
-
-    var visibleInGrid = 0;
-    cards.forEach(function (card) {
-      var cat = card.getAttribute('data-blog-category') || '';
-      var isFeatured = card.getAttribute('data-blog-featured') === 'true';
-      var haystack = card.getAttribute('data-blog-search') || '';
-
-      var matchesCat = activeFilter === 'all' || cat === activeFilter;
-      var matchesSearch = searchTerm === '' || haystack.indexOf(searchTerm) !== -1;
-
-      var shouldShow = defaultView ? !isFeatured : (matchesCat && matchesSearch);
-      card.hidden = !shouldShow;
-      if (shouldShow) visibleInGrid++;
-    });
-
-    var totalVisible = visibleInGrid + (defaultView && featuredCard ? 1 : 0);
-
-    if (countEl) {
-      countEl.textContent = totalVisible + (totalVisible === 1 ? ' article' : ' articles');
-    }
-    if (emptyEl) {
-      emptyEl.hidden = totalVisible > 0;
-    }
-  }
-
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activeFilter = btn.getAttribute('data-blog-filter') || 'all';
-      filterBtns.forEach(function (other) {
-        var active = other === btn;
-        other.classList.toggle('active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
-      updateBlogList();
-    });
-  });
-
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      searchTerm = searchInput.value.trim().toLowerCase();
-      updateBlogList();
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      activeFilter = 'all';
-      searchTerm = '';
-      if (searchInput) searchInput.value = '';
-      filterBtns.forEach(function (btn) {
-        var isAll = btn.getAttribute('data-blog-filter') === 'all';
-        btn.classList.toggle('active', isAll);
-        btn.setAttribute('aria-pressed', String(isAll));
-      });
-      updateBlogList();
-    });
-  }
-})();
-</script>
-HTML;
-}
-
-require_once __DIR__ . '/includes/footer.php';
-?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

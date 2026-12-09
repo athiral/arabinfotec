@@ -265,6 +265,8 @@
 
 /* Single Article Reader View (/blog?post=...) */
 .blog-article-hero {
+  display: block;
+  height: auto;
   padding: 65px 0 42px;
   border-bottom: 1px solid var(--line);
 }
