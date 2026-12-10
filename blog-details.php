@@ -53,36 +53,36 @@ require_once __DIR__ . '/includes/header.php';
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{font-family:'Manrope',sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.75}
+    body{color:var(--ink);background:#fff;font-size:15px;line-height:1.75}
     a{text-decoration:none;color:inherit}
     .site-header{height:88px;display:flex;align-items:center;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(236,233,240,.85);position:sticky;top:0;z-index:1000;backdrop-filter:blur(14px)}
     .brand-logo{width:196px;height:auto;display:block}
     .nav-link{font-size:13px;font-weight:700;color:#393543!important;padding:12px 15px!important;transition:.2s}
     .nav-link:hover,.nav-link.active{color:var(--magenta)!important}
-    .nav-cta{background:var(--ink);color:#fff;border-radius:50px;padding:12px 20px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:.25s}
+    .nav-cta{background:var(--ink);color:#fff;border-radius:50px;padding:12px 20px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:14px;transition:.25s}
     .nav-cta:hover{background:var(--purple);color:#fff;transform:translateY(-2px)}
     .mobile-menu{border:0;font-size:25px;color:var(--ink);background:none}
-    .page-hero{background:linear-gradient(115deg,#faf8fc 0%,#f7f3f8 55%,#f1edf7 100%);position:relative;overflow:hidden;padding:34px 0 54px}
-    .page-hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-135px;top:-235px;background:radial-gradient(circle,rgba(179,75,130,.13),rgba(179,75,130,0) 70%)}
-    .crumbs{font-size:11px;font-weight:700;letter-spacing:.04em;color:#8d8795;display:flex;gap:10px;align-items:center}
+    .page-hero-b{background:linear-gradient(115deg,#faf8fc 0%,#f7f3f8 55%,#f1edf7 100%);position:relative;overflow:hidden;padding:34px 0 54px}
+    .page-hero-b:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-135px;top:-235px;background:radial-gradient(circle,rgba(179,75,130,.13),rgba(179,75,130,0) 70%)}
+    .crumbs{font-size:14px;font-weight:700;letter-spacing:.04em;color:#8d8795;display:flex;gap:14px;align-items:center}
     .crumbs a:hover{color:var(--magenta)}
-    .crumbs i{font-size:10px;color:#b4aeba}
-    .hero-kicker,.eyebrow{font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:var(--magenta)}
-    .page-hero h1{font-size:clamp(34px,5vw,58px);line-height:1.13;letter-spacing:-.055em;font-weight:800;max-width:850px;margin:17px 0 18px}
+    .crumbs i{font-size:14px;color:#b4aeba}
+    .hero-kicker,.eyebrow{font-size:14px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:var(--magenta)}
+    .page-hero-b h1{font-size:clamp(34px,5vw,58px);line-height:1.13;letter-spacing:-.055em;font-weight:800;max-width:850px;margin:17px 0 18px}
     .hero-sub{max-width:690px;color:#716b79;font-size:16px;line-height:1.8}
     .post-meta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;color:#77717e;font-size:12px;font-weight:600;margin-top:25px}
     .post-meta span{display:inline-flex;align-items:center;gap:7px}
     .post-meta i{color:var(--magenta)}
-    .category-pill{background:#fff;border:1px solid #e9e2ed;color:var(--purple);padding:7px 12px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .category-pill{background:#fff;border:1px solid #e9e2ed;color:var(--purple);padding:7px 12px;border-radius:30px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
     .main-wrap{padding:66px 0 95px}
     .article-card{background:#fff}
-    .cover-art{height:410px;border-radius:var(--radius);overflow:hidden;position:relative;background:linear-gradient(135deg,#29213c,#5b4389 55%,#bb5a91)}
+    .cover-art{height:414px;border-radius:var(--radius);overflow:hidden;position:relative;background:linear-gradient(135deg,#29213c,#5b4389 55%,#bb5a91)}
     .cover-art:before,.cover-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.19);border-radius:50%}
     .cover-art:before{width:470px;height:470px;right:-25px;top:-175px}
     .cover-art:after{width:340px;height:340px;right:42px;top:-110px}
     .cover-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(239,155,202,.35);filter:blur(65px);right:10%;bottom:-100px}
     .cover-content{position:absolute;inset:0;padding:48px;display:flex;flex-direction:column;justify-content:space-between;color:white}
-    .cover-label{font-size:10px;letter-spacing:.2em;font-weight:800;color:#f4c8df}
+    .cover-label{font-size:14px;letter-spacing:.2em;font-weight:800;color:#f4c8df}
     .cover-title{font-size:clamp(27px,4vw,48px);font-weight:800;letter-spacing:-.055em;line-height:1.12;max-width:570px}
     .cover-mark{width:54px;height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px)}
     .article-body{padding:38px 4px 0}
@@ -97,9 +97,9 @@ require_once __DIR__ . '/includes/header.php';
     .inline-cta{background:linear-gradient(120deg,#f7f3fa,#fbf5f8);border:1px solid #eee7f1;border-radius:18px;padding:27px 30px;margin:36px 0}
     .inline-cta h3{margin:0 0 8px;font-size:20px}
     .inline-cta p{font-size:13px;margin:0;color:#77717e}
-    .inline-cta a{flex-shrink:0;background:var(--ink);color:#fff;border-radius:30px;padding:11px 17px;font-size:11px;font-weight:800}
+    .inline-cta a{flex-shrink:0;background:var(--ink);color:#fff;border-radius:30px;padding:11px 17px;font-size:14px;font-weight:800}
     .tag-row{display:flex;flex-wrap:wrap;gap:8px;padding:25px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:38px}
-    .tag{border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:10px;font-weight:700;color:#716b79}
+    .tag{border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:14px;font-weight:700;color:#716b79}
     .share-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:23px}
     .share-links{display:flex;gap:8px}
     .share-links a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f5f2f7;color:var(--purple);transition:.2s}
@@ -120,26 +120,26 @@ require_once __DIR__ . '/includes/header.php';
     .blog-date{font-size:9px;color:#9b95a1;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
     .blog-item h4{font-size:12px;line-height:1.55;font-weight:800;margin:0;transition:.2s}
     .blog-item a:hover h4{color:var(--magenta)}
-    .view-all{font-size:11px;font-weight:800;color:var(--purple);display:inline-flex;gap:8px;align-items:center;margin-top:18px}
+    .view-all{font-size:14px;font-weight:800;color:var(--purple);display:inline-flex;gap:8px;align-items:center;margin-top:18px}
     .view-all:hover{color:var(--magenta)}
     .newsletter{background:linear-gradient(145deg,#2b233d,#514080);color:#fff;border:0;overflow:hidden;position:relative}
     .newsletter:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;border:1px solid rgba(255,255,255,.12);right:-75px;top:-80px}
     .newsletter h3{font-size:19px;line-height:1.35;font-weight:800;position:relative;z-index:1}
-    .newsletter p{font-size:11px;color:#d4cddd;line-height:1.7;position:relative;z-index:1}
+    .newsletter p{font-size:14px;color:#d4cddd;line-height:1.7;position:relative;z-index:1}
     .newsletter-form{display:flex;background:#fff;border-radius:30px;padding:4px;margin-top:17px;position:relative;z-index:1}
-    .newsletter-form input{min-width:0;width:100%;border:0;outline:0;padding:8px 10px 8px 13px;font-size:10px;border-radius:30px}
-    .newsletter-form button{border:0;background:var(--magenta);color:#fff;border-radius:30px;padding:0 13px;font-size:10px;font-weight:800}
+    .newsletter-form input{min-width:0;width:100%;border:0;outline:0;padding:8px 10px 8px 13px;font-size:14px;border-radius:30px}
+    .newsletter-form button{border:0;background:var(--magenta);color:#fff;border-radius:30px;padding:0 13px;font-size:14px;font-weight:800}
     .author{display:flex;align-items:center;gap:13px}
     .author-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#a94c83,#54418d);display:grid;place-items:center;color:#fff;font-weight:800}
     .author strong{display:block;font-size:12px}
-    .author small{font-size:10px;color:#8b8591}
+    .author small{font-size:14px;color:#8b8591}
     .site-footer{background:#211d2b;color:#fff;padding:55px 0 22px}
     .footer-logo{width:175px;filter:brightness(0) invert(1);opacity:.95}
     .footer-intro{font-size:12px;color:#bcb6c4;max-width:290px;line-height:1.8;margin-top:18px}
-    .footer-title{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:17px}
+    .footer-title{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:17px}
     .footer-links{list-style:none;padding:0;margin:0}
     .footer-links li{margin:9px 0}
-    .footer-links a{font-size:11px;color:#bcb6c4}
+    .footer-links a{font-size:14px;color:#bcb6c4}
     .footer-links a:hover{color:#fff}
     .footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:18px;color:#aaa3b1;font-size:10px}
     @media(max-width:991.98px){
@@ -149,7 +149,7 @@ require_once __DIR__ . '/includes/header.php';
     }
     @media(max-width:575.98px){
       body{font-size:14px}.site-header{height:70px}.brand-logo{width:158px}
-      .page-hero{padding:25px 0 38px}.page-hero h1{font-size:36px}
+      .page-hero-b{padding:25px 0 38px}.page-hero-b h1{font-size:36px}
       .hero-sub{font-size:14px}.post-meta{gap:12px}
       .main-wrap{padding:32px 0 55px}.cover-art{height:300px;border-radius:17px}
       .cover-content{padding:25px}.cover-title{font-size:30px}
@@ -159,12 +159,18 @@ require_once __DIR__ . '/includes/header.php';
       .inline-cta .d-flex{align-items:flex-start!important;flex-direction:column}
       .share-row{align-items:flex-start;flex-direction:column}
     }
+
+    .cover-art img {max-width: 100%;}
+
+    .blog-thumb img {max-width: 100%;}
+    .icon {font-size: 20px; color:#b34b82;}
+
   </style>
   
 
-<section class="page-hero" id="blog">
+<section class="page-hero-b" id="blog">
   <div class="container position-relative" style="z-index:1">
-    <div class="crumbs"><a href="https://arabinfotec.com/">Home</a><span class="icon" aria-hidden="true">›</span><a href="#blog">Insights</a><span class="icon" aria-hidden="true">›</span><span>Digital strategy</span></div>
+    
     <div class="mt-5">
       <span class="hero-kicker">Ideas for what’s next</span>
       <h1>Why your business needs a digital partner, not just a service provider</h1>
@@ -172,7 +178,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="post-meta">
         <span><span class="icon" aria-hidden="true">▦</span> December 10, 2026</span>
         <span><span class="icon" aria-hidden="true">◷</span> 6 min read</span>
-        <span class="category-pill">Digital strategy</span>
+        
       </div>
     </div>
   </div>
@@ -184,17 +190,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="col-lg-8">
         <article class="article-card">
           <div class="cover-art">
-            <div class="cover-glow"></div>
-            <div class="cover-content">
-              <div class="d-flex justify-content-between align-items-start">
-                <span class="cover-label">ARABINFOTEC / INSIGHTS</span>
-                <span class="cover-mark"><span class="icon" aria-hidden="true">⌘</span></span>
-              </div>
-              <div>
-                <div class="cover-label mb-3">DESIGN · TECHNOLOGY · POSSIBILITY</div>
-                <div class="cover-title">Better connected.<br>Built around your business.</div>
-              </div>
-            </div>
+            <img src="assets/blog1.jpg">
           </div>
 
           <div class="article-body">
@@ -237,10 +233,8 @@ require_once __DIR__ . '/includes/header.php';
             <p>At Arabinfotec, we bring design, development and digital thinking together to help businesses create better experiences and more connected operations.</p>
 
           
-            <div class="share-row">
-              <div class="author"><div class="author-avatar">A</div><div><strong>Arabinfotec Team</strong><small>Ideas, insights & digital perspectives</small></div></div>
-              <div class="d-flex align-items-center gap-3"><small class="fw-bold text-secondary">SHARE</small><div class="share-links"><a href="#" aria-label="Share on LinkedIn"><span class="icon" aria-hidden="true">in</span></a><a href="#" aria-label="Share on Facebook"><span class="icon" aria-hidden="true">f</span></a><a href="#" aria-label="Share on X"><span class="icon" aria-hidden="true">𝕏</span></a><a href="#" aria-label="Copy link" onclick="copyPageLink(event)"><span class="icon" aria-hidden="true">↗</span></a></div></div>
-            </div>
+       
+
           </div>
         </article>
       </div>
@@ -249,10 +243,16 @@ require_once __DIR__ . '/includes/header.php';
         <div class="sidebar">
           <section class="side-box">
             <div class="side-heading"><h3>Latest insights</h3><span></span></div>
-            <div class="blog-item"><a class="blog-thumb thumb-one" href="#"><span class="icon" aria-hidden="true">▣</span></a><div><div class="blog-date">December 04, 2026 · 5 min</div><a href="#"><h4>What makes a business website work harder for you?</h4></a></div></div>
-            <div class="blog-item"><a class="blog-thumb thumb-two" href="#"><span class="icon" aria-hidden="true">⇄</span></a><div><div class="blog-date">November 26, 2026 · 7 min</div><a href="#"><h4>Connecting your business systems through smart integrations</h4></a></div></div>
-            <div class="blog-item"><a class="blog-thumb thumb-three" href="#"><span class="icon" aria-hidden="true">▤</span></a><div><div class="blog-date">November 18, 2026 · 4 min</div><a href="#"><h4>Creating a smoother experience for online shoppers</h4></a></div></div>
-            <div class="blog-item"><a class="blog-thumb thumb-four" href="#"><span class="icon" aria-hidden="true">▯</span></a><div><div class="blog-date">November 07, 2026 · 6 min</div><a href="#"><h4>When is custom software the right choice for your business?</h4></a></div></div>
+
+            <div class="blog-item"><a class="blog-thumb thumb-one" href="#"><img src="assets/blog_details_1.jpg" alt="arabinfotec"></a><div><div class="blog-date">December 04, 2026 · 5 min</div><a href="#"><h4>What makes a business website work harder for you?</h4></a></div></div>
+
+
+            <div class="blog-item"><a class="blog-thumb thumb-two" href="#"><img src="assets/blog_details_2.jpg" alt="arabinfotec"></a><div><div class="blog-date">November 26, 2026 · 7 min</div><a href="#"><h4>Connecting your business systems through smart integrations</h4></a></div></div>
+
+            <div class="blog-item"><a class="blog-thumb thumb-three" href="#"><img src="assets/blog_details_3.jpg" alt="arabinfotec"></a><div><div class="blog-date">November 18, 2026 · 4 min</div><a href="#"><h4>Creating a smoother experience for online shoppers</h4></a></div></div>
+
+            <div class="blog-item"><a class="blog-thumb thumb-four" href="#"><img src="assets/blog_details_4.jpg" alt="arabinfotec"></a><div><div class="blog-date">November 07, 2026 · 6 min</div><a href="#"><h4>When is custom software the right choice for your business?</h4></a></div></div>
+
             <a class="view-all" href="#blog">Explore all articles <span class="icon" aria-hidden="true">↗</span></a>
           </section>
 
