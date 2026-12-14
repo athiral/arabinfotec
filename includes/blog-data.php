@@ -248,6 +248,8 @@ $default_blog_posts = [
     ],
 ];
 
+require_once __DIR__ . '/db.php';
+
 define('AIT_BLOG_DATA_FILE', __DIR__ . '/../data/blogs.json');
 
 /**
@@ -316,7 +318,75 @@ function ait_slugify(string $text): string {
 }
 
 /**
- * Save all blog posts (published + drafts) to JSON storage.
+ * Convert a MySQL `blogs` row into the normalized blog post array.
+ */
+function ait_row_to_blog_post(array $row, array $categories): array {
+    $sections = [];
+    if (!empty($row['sections_json'])) {
+        $decoded = json_decode((string)$row['sections_json'], true);
+        if (is_array($decoded)) {
+            $sections = $decoded;
+        }
+    }
+
+    return ait_normalize_blog_post([
+        'slug'             => $row['slug'] ?? '',
+        'title'            => $row['title'] ?? '',
+        'category'         => $row['category'] ?? 'web-design',
+        'category_label'   => $row['category_label'] ?? '',
+        'date'             => $row['publish_date'] ?? '',
+        'read_time'        => $row['read_time'] ?? '5 min read',
+        'author'           => $row['author'] ?? 'Admin',
+        'image'            => $row['image'] ?? 'assets/hero.webp',
+        'image_alt'        => $row['image_alt'] ?? '',
+        'excerpt'          => $row['excerpt'] ?? '',
+        'content'          => $row['content'] ?? '',
+        'meta_title'       => $row['meta_title'] ?? '',
+        'meta_description' => $row['meta_description'] ?? '',
+        'featured'         => !empty($row['featured']),
+        'status'           => $row['status'] ?? 'published',
+        'sections'         => $sections,
+    ], $categories);
+}
+
+/**
+ * Insert a single normalized post into MySQL.
+ */
+function ait_db_insert_post(PDO $pdo, array $post): bool {
+    $stmt = $pdo->prepare("
+        INSERT INTO `blogs` (
+            `slug`, `title`, `category`, `category_label`, `publish_date`,
+            `read_time`, `author`, `image`, `image_alt`, `excerpt`,
+            `content`, `meta_title`, `meta_description`, `featured`, `status`, `sections_json`
+        ) VALUES (
+            :slug, :title, :category, :category_label, :publish_date,
+            :read_time, :author, :image, :image_alt, :excerpt,
+            :content, :meta_title, :meta_description, :featured, :status, :sections_json
+        )
+    ");
+
+    return $stmt->execute([
+        ':slug'             => $post['slug'],
+        ':title'            => $post['title'],
+        ':category'         => $post['category'],
+        ':category_label'   => $post['category_label'],
+        ':publish_date'     => $post['date'],
+        ':read_time'        => $post['read_time'],
+        ':author'           => $post['author'],
+        ':image'            => $post['image'],
+        ':image_alt'        => $post['image_alt'],
+        ':excerpt'          => $post['excerpt'],
+        ':content'          => $post['content'],
+        ':meta_title'       => $post['meta_title'],
+        ':meta_description' => $post['meta_description'],
+        ':featured'         => !empty($post['featured']) ? 1 : 0,
+        ':status'           => $post['status'],
+        ':sections_json'    => json_encode($post['sections'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+    ]);
+}
+
+/**
+ * Save all blog posts (published + drafts) to JSON fallback storage.
  */
 function ait_save_blog_posts(array $posts): bool {
     global $blog_categories;
@@ -341,23 +411,182 @@ function ait_save_blog_posts(array $posts): bool {
 }
 
 /**
- * Load all blog posts (published + drafts) from JSON storage, seeding from defaults if needed.
+ * Insert or update a single blog post in MySQL (with JSON fallback).
+ */
+function ait_upsert_blog_post(array $post, string $originalSlug = ''): bool {
+    global $blog_categories;
+    $normalized = ait_normalize_blog_post($post, $blog_categories);
+
+    $pdo = ait_get_db();
+    if ($pdo instanceof PDO) {
+        try {
+            if (!empty($normalized['featured'])) {
+                $pdo->exec("UPDATE `blogs` SET `featured` = 0");
+            }
+
+            if ($originalSlug !== '') {
+                $check = $pdo->prepare("SELECT `id` FROM `blogs` WHERE `slug` = :orig LIMIT 1");
+                $check->execute([':orig' => $originalSlug]);
+                $rowId = $check->fetchColumn();
+
+                if ($rowId) {
+                    $stmt = $pdo->prepare("
+                        UPDATE `blogs` SET
+                            `slug` = :slug,
+                            `title` = :title,
+                            `category` = :category,
+                            `category_label` = :category_label,
+                            `publish_date` = :publish_date,
+                            `read_time` = :read_time,
+                            `author` = :author,
+                            `image` = :image,
+                            `image_alt` = :image_alt,
+                            `excerpt` = :excerpt,
+                            `content` = :content,
+                            `meta_title` = :meta_title,
+                            `meta_description` = :meta_description,
+                            `featured` = :featured,
+                            `status` = :status,
+                            `sections_json` = :sections_json
+                        WHERE `id` = :id
+                    ");
+                    return $stmt->execute([
+                        ':slug'             => $normalized['slug'],
+                        ':title'            => $normalized['title'],
+                        ':category'         => $normalized['category'],
+                        ':category_label'   => $normalized['category_label'],
+                        ':publish_date'     => $normalized['date'],
+                        ':read_time'        => $normalized['read_time'],
+                        ':author'           => $normalized['author'],
+                        ':image'            => $normalized['image'],
+                        ':image_alt'        => $normalized['image_alt'],
+                        ':excerpt'          => $normalized['excerpt'],
+                        ':content'          => $normalized['content'],
+                        ':meta_title'       => $normalized['meta_title'],
+                        ':meta_description' => $normalized['meta_description'],
+                        ':featured'         => !empty($normalized['featured']) ? 1 : 0,
+                        ':status'           => $normalized['status'],
+                        ':sections_json'    => json_encode($normalized['sections'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                        ':id'               => (int)$rowId,
+                    ]);
+                }
+            }
+
+            return ait_db_insert_post($pdo, $normalized);
+        } catch (Throwable $e) {
+            error_log('Blog DB upsert error: ' . $e->getMessage());
+            return false;
+        }
+    }
+
+    // Fallback to JSON if DB unavailable
+    $posts = ait_get_all_blog_posts();
+    $updated = false;
+    if ($originalSlug !== '') {
+        foreach ($posts as $idx => $p) {
+            if ($p['slug'] === $originalSlug) {
+                $posts[$idx] = $normalized;
+                $updated = true;
+                break;
+            }
+        }
+    }
+    if (!$updated) {
+        array_unshift($posts, $normalized);
+    }
+    return ait_save_blog_posts($posts);
+}
+
+/**
+ * Check if a slug already exists in MySQL (including soft-deleted rows) to avoid UNIQUE key conflicts.
+ */
+function ait_slug_exists(string $slug, string $excludeSlug = ''): bool {
+    $pdo = ait_get_db();
+    if ($pdo instanceof PDO) {
+        try {
+            if ($excludeSlug !== '') {
+                $stmt = $pdo->prepare("SELECT 1 FROM `blogs` WHERE `slug` = :slug AND `slug` <> :excl LIMIT 1");
+                $stmt->execute([':slug' => $slug, ':excl' => $excludeSlug]);
+            } else {
+                $stmt = $pdo->prepare("SELECT 1 FROM `blogs` WHERE `slug` = :slug LIMIT 1");
+                $stmt->execute([':slug' => $slug]);
+            }
+            return (bool)$stmt->fetchColumn();
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+    return false;
+}
+
+/**
+ * Soft-delete a blog post by slug in MySQL (keeps row in database with is_deleted = 1).
+ */
+function ait_delete_blog_post(string $slug): bool {
+    $pdo = ait_get_db();
+    if ($pdo instanceof PDO) {
+        try {
+            $stmt = $pdo->prepare("UPDATE `blogs` SET `is_deleted` = 1, `deleted_at` = NOW(), `featured` = 0 WHERE `slug` = :slug AND `is_deleted` = 0");
+            $stmt->execute([':slug' => $slug]);
+            return $stmt->rowCount() > 0;
+        } catch (Throwable $e) {
+            error_log('Blog DB soft delete error: ' . $e->getMessage());
+            return false;
+        }
+    }
+
+    $posts = ait_get_all_blog_posts();
+    $filtered = array_values(array_filter($posts, fn($p) => $p['slug'] !== $slug));
+    if (count($filtered) === count($posts)) {
+        return false;
+    }
+    return ait_save_blog_posts($filtered);
+}
+
+/**
+ * Load all blog posts (published + drafts) from MySQL, seeding from JSON/defaults if empty.
  */
 function ait_get_all_blog_posts(): array {
     global $default_blog_posts, $blog_categories;
 
-    if (!file_exists(AIT_BLOG_DATA_FILE)) {
-        ait_save_blog_posts($default_blog_posts);
+    $pdo = ait_get_db();
+    if ($pdo instanceof PDO) {
+        try {
+            $count = (int)$pdo->query("SELECT COUNT(*) FROM `blogs`")->fetchColumn();
+            if ($count === 0) {
+                $seedList = $default_blog_posts;
+                if (file_exists(AIT_BLOG_DATA_FILE)) {
+                    $raw = @file_get_contents(AIT_BLOG_DATA_FILE);
+                    $decoded = $raw !== false ? json_decode($raw, true) : null;
+                    if (is_array($decoded) && !empty($decoded)) {
+                        $seedList = $decoded;
+                    }
+                }
+                // Insert in reverse order so ORDER BY id DESC preserves original order and puts new posts first
+                foreach (array_reverse($seedList) as $seedItem) {
+                    if (is_array($seedItem)) {
+                        ait_db_insert_post($pdo, ait_normalize_blog_post($seedItem, $blog_categories));
+                    }
+                }
+            }
+
+            $rows = $pdo->query("SELECT * FROM `blogs` WHERE `is_deleted` = 0 ORDER BY `id` DESC")->fetchAll();
+            return array_map(fn($r) => ait_row_to_blog_post($r, $blog_categories), $rows);
+        } catch (Throwable $e) {
+            error_log('Blog DB read error: ' . $e->getMessage());
+        }
     }
 
-    $raw = @file_get_contents(AIT_BLOG_DATA_FILE);
-    if ($raw !== false) {
-        $decoded = json_decode($raw, true);
-        if (is_array($decoded)) {
-            return array_map(
-                fn($p) => ait_normalize_blog_post($p, $blog_categories),
-                $decoded
-            );
+    if (file_exists(AIT_BLOG_DATA_FILE)) {
+        $raw = @file_get_contents(AIT_BLOG_DATA_FILE);
+        if ($raw !== false) {
+            $decoded = json_decode($raw, true);
+            if (is_array($decoded)) {
+                return array_map(
+                    fn($p) => ait_normalize_blog_post($p, $blog_categories),
+                    $decoded
+                );
+            }
         }
     }
 

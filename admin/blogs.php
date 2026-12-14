@@ -30,8 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($postAction === 'delete') {
         $targetSlug = trim((string)($_POST['slug'] ?? ''));
-        $filtered = array_values(array_filter($posts, fn($p) => $p['slug'] !== $targetSlug));
-        if (count($filtered) !== count($posts) && ait_save_blog_posts($filtered)) {
+        if ($targetSlug !== '' && ait_delete_blog_post($targetSlug)) {
             $_SESSION['ait_admin_flash'] = 'Blog post deleted successfully.';
             $_SESSION['ait_admin_flash_type'] = 'success';
         } else {
@@ -85,11 +84,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $slug = ait_slugify($slugInput !== '' ? $slugInput : $title);
 
-        // Ensure slug uniqueness against other posts
+        // Ensure slug uniqueness against all posts (including soft-deleted rows in DB)
         $existingSlugs = array_map(fn($p) => $p['slug'], array_filter($posts, fn($p) => $p['slug'] !== $originalSlug));
         $baseSlug = $slug;
         $suffix = 2;
-        while (in_array($slug, $existingSlugs, true)) {
+        while (in_array($slug, $existingSlugs, true) || ait_slug_exists($slug, $originalSlug)) {
             $slug = $baseSlug . '-' . $suffix;
             $suffix++;
         }
@@ -152,34 +151,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'sections'         => $existingPost['sections'] ?? [],
         ];
 
-        // If marked featured, clear featured flag on other posts
-        if ($featured) {
-            foreach ($posts as &$p) {
-                $p['featured'] = false;
-            }
-            unset($p);
-        }
+        $isUpdating = ($originalSlug !== '' && $existingPost !== null);
 
-        $updated = false;
-        if ($originalSlug !== '') {
-            foreach ($posts as $idx => $p) {
-                if ($p['slug'] === $originalSlug) {
-                    $posts[$idx] = $newRecord;
-                    $updated = true;
-                    break;
-                }
-            }
-        }
-
-        if (!$updated) {
-            array_unshift($posts, $newRecord);
-        }
-
-        if (ait_save_blog_posts($posts)) {
-            $_SESSION['ait_admin_flash'] = $updated ? 'Blog post updated successfully.' : 'New blog post published successfully.';
+        if (ait_upsert_blog_post($newRecord, $originalSlug)) {
+            $_SESSION['ait_admin_flash'] = $isUpdating ? 'Blog post updated successfully.' : 'New blog post published successfully.';
             $_SESSION['ait_admin_flash_type'] = 'success';
         } else {
-            $_SESSION['ait_admin_flash'] = 'Failed to save blog post. Check folder permissions on data/.';
+            $_SESSION['ait_admin_flash'] = 'Failed to save blog post to database.';
             $_SESSION['ait_admin_flash_type'] = 'error';
         }
 
