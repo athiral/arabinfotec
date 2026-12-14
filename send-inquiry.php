@@ -82,17 +82,15 @@ define('SMTP_HOST', 'ded6951.inmotionhosting.com');
 define('SMTP_USER', 'mailer@arabinfotec.com');
 define('SMTP_PASS', '2uumwpFKXA8Y');
 define('SMTP_PORT', 587);
-// Temporary testing: send email notification ONLY to athira@virtualsystechnologies.com (CRM unchanged)
-// define('ADMIN_EMAIL', 'hello@arabinfotec.com');
-define('ADMIN_EMAIL', 'athira@virtualsystechnologies.com');
+define('ADMIN_EMAIL', 'hello@arabinfotec.com');
 
 define('CC_EMAILS', [
-    // 'info@arabinfotechllc.com',
-    // 'sreechand@arabinfotechllc.com',
-    // 'sreechand@vstbiz.com',
-    // 'sangeeta@vstbiz.com',
-    // 'praveen@vstbiz.com',
-    // 'athira@virtualsystechnologies.com'
+    'info@arabinfotechllc.com',
+    'sreechand@arabinfotechllc.com',
+    'sreechand@vstbiz.com',
+    'sangeeta@vstbiz.com',
+    'praveen@vstbiz.com',
+    'athira@virtualsystechnologies.com'
 ]);
 
 define('WEBHOOK_URL', 'https://affiliate.arabinfotechllc.com/index.php/webhooks/crm');

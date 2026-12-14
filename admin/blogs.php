@@ -207,7 +207,7 @@ $pagedAdminPosts = array_slice($posts, $adminOffset, $adminPerPage);
   <title><?php echo $action === 'new' ? 'Add New Post' : ($action === 'edit' ? 'Edit Post' : 'Manage Blog Posts'); ?> | Arabinfotec Admin</title>
   <link rel="icon" type="image/svg+xml" href="<?php echo htmlspecialchars($siteBase, ENT_QUOTES, 'UTF-8'); ?>favicon.svg"/>
   <link rel="stylesheet" href="<?php echo htmlspecialchars($siteBase, ENT_QUOTES, 'UTF-8'); ?>fonts.css"/>
-  <link rel="stylesheet" href="<?php echo htmlspecialchars($adminBase, ENT_QUOTES, 'UTF-8'); ?>/admin.css?v=1.6"/>
+  <link rel="stylesheet" href="<?php echo htmlspecialchars($adminBase, ENT_QUOTES, 'UTF-8'); ?>/admin.css?v=1.7"/>
   <?php if ($action === 'new' || $action === 'edit'): ?>
     <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet"/>
   <?php endif; ?>
@@ -561,17 +561,19 @@ $pagedAdminPosts = array_slice($posts, $adminOffset, $adminPerPage);
                               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
                             </svg>
                           </a>
-                          <form method="POST" action="<?php echo htmlspecialchars($adminBase, ENT_QUOTES, 'UTF-8'); ?>/blogs" style="display:inline;" onsubmit="return confirm('Delete this blog post?');">
-                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>"/>
-                            <input type="hidden" name="form_action" value="delete"/>
-                            <input type="hidden" name="slug" value="<?php echo htmlspecialchars($post['slug'], ENT_QUOTES, 'UTF-8'); ?>"/>
-                            <button type="submit" class="admin-icon-btn is-delete" title="Delete Post" aria-label="Delete Post">
-                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="3 6 5 6 21 6"/>
-                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                              </svg>
-                            </button>
-                          </form>
+                          <button
+                            type="button"
+                            class="admin-icon-btn is-delete js-open-delete-modal"
+                            data-slug="<?php echo htmlspecialchars($post['slug'], ENT_QUOTES, 'UTF-8'); ?>"
+                            data-title="<?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>"
+                            title="Delete Post"
+                            aria-label="Delete Post"
+                          >
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <polyline points="3 6 5 6 21 6"/>
+                              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -603,9 +605,80 @@ $pagedAdminPosts = array_slice($posts, $adminOffset, $adminPerPage);
           </div>
           <?php endif; ?>
         </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="admin-modal-overlay" id="delete-confirm-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+          <div class="admin-modal-backdrop" id="delete-modal-backdrop"></div>
+          <div class="admin-modal-card">
+            <div class="admin-modal-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <line x1="10" y1="11" x2="10" y2="17"/>
+                <line x1="14" y1="11" x2="14" y2="17"/>
+              </svg>
+            </div>
+            <h2 id="delete-modal-title">Delete Blog Post</h2>
+            <p id="delete-modal-message">Are you sure you want to delete this blog post?</p>
+            <form method="POST" action="<?php echo htmlspecialchars($adminBase, ENT_QUOTES, 'UTF-8'); ?>/blogs" class="admin-modal-actions">
+              <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>"/>
+              <input type="hidden" name="form_action" value="delete"/>
+              <input type="hidden" name="slug" id="delete-modal-slug" value=""/>
+              <button type="button" class="admin-btn-secondary" id="delete-modal-cancel">Cancel</button>
+              <button type="submit" class="admin-btn-danger">Yes, Delete</button>
+            </form>
+          </div>
+        </div>
       <?php endif; ?>
     </main>
   </div>
+
+  <?php if ($action === 'list'): ?>
+  <script>
+  (function () {
+    var modal = document.getElementById('delete-confirm-modal');
+    var backdrop = document.getElementById('delete-modal-backdrop');
+    var cancelBtn = document.getElementById('delete-modal-cancel');
+    var slugInput = document.getElementById('delete-modal-slug');
+    var msgEl = document.getElementById('delete-modal-message');
+
+    if (!modal || !slugInput) return;
+
+    function openDeleteModal(slug, title) {
+      slugInput.value = slug;
+      if (msgEl) {
+        msgEl.textContent = 'Are you sure you want to delete "' + title + '"?';
+      }
+      modal.classList.add('is-active');
+      modal.setAttribute('aria-hidden', 'false');
+      if (cancelBtn) cancelBtn.focus();
+    }
+
+    function closeDeleteModal() {
+      modal.classList.remove('is-active');
+      modal.setAttribute('aria-hidden', 'true');
+      slugInput.value = '';
+    }
+
+    document.querySelectorAll('.js-open-delete-modal').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openDeleteModal(
+          btn.getAttribute('data-slug') || '',
+          btn.getAttribute('data-title') || 'this blog post'
+        );
+      });
+    });
+
+    if (cancelBtn) cancelBtn.addEventListener('click', closeDeleteModal);
+    if (backdrop) backdrop.addEventListener('click', closeDeleteModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-active')) {
+        closeDeleteModal();
+      }
+    });
+  })();
+  </script>
+  <?php endif; ?>
 
   <?php if ($action === 'new' || $action === 'edit'): ?>
   <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>

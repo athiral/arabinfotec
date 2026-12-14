@@ -33,13 +33,8 @@ $offset = ($current_page - 1) * $per_page;
 $paged_posts = array_slice($blog_posts, $offset, $per_page);
 
 $featured_post = null;
-if ($current_page === 1) {
-    foreach ($paged_posts as $post) {
-        if (!empty($post['featured'])) {
-            $featured_post = $post;
-            break;
-        }
-    }
+if ($current_page === 1 && !empty($paged_posts)) {
+    $featured_post = $paged_posts[0];
 }
 ?>
             <section class="editorial-hero wrap">
