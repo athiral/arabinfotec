@@ -615,7 +615,8 @@ a { text-decoration: none; transition: color 0.2s ease, background-color 0.2s ea
 
 /* Footer */
 .site-footer { background: #161527; color: #bbb6ca; padding: 28px 0; font-size: 14px; }
-.footer-brand img { width: 165px; filter: brightness(0) invert(1); opacity: 0.92; }
+.footer-brand { display: inline-flex; align-items: center; background: #ffffff; padding: 8px 14px; border-radius: 8px; }
+.footer-brand img { width: 155px; height: auto; display: block; }
 .site-footer p { margin: 0; }
 .back-top { color: #ece7f3; font-weight: 600; }
 .back-top:hover { color: var(--rose); }

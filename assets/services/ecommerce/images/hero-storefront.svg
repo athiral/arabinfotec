@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+  <defs>
+    <linearGradient id="bgGlow" x1="60" y1="30" x2="580" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2f2954"/>
+      <stop offset="55%" stop-color="#62508f" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#b65a86" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="bannerGrad" x1="120" y1="100" x2="510" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#62508f"/>
+      <stop offset="58%" stop-color="#b65a86"/>
+      <stop offset="100%" stop-color="#e5a7b1"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="85" y1="56" x2="520" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.97"/>
+      <stop offset="100%" stop-color="#f4eff7" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="prodA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8c7df"/>
+      <stop offset="100%" stop-color="#f2e9f4"/>
+    </linearGradient>
+    <linearGradient id="prodB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfb8c6"/>
+      <stop offset="100%" stop-color="#f7eaee"/>
+    </linearGradient>
+    <linearGradient id="prodC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b9aed2"/>
+      <stop offset="100%" stop-color="#eae5f3"/>
+    </linearGradient>
+    <filter id="softShadow" x="40" y="30" width="560" height="490" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#0f0c1d" flood-opacity="0.42"/>
+    </filter>
+    <filter id="pillShadow" x="0" y="0" width="640" height="540" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#130f24" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Subtle Orbital Rings -->
+  <ellipse cx="320" cy="270" rx="285" ry="175" transform="rotate(-18 320 270)" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2"/>
+  <ellipse cx="320" cy="270" rx="215" ry="255" transform="rotate(28 320 270)" stroke="#d88bad" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="6 8"/>
+
+  <!-- Back Glow -->
+  <circle cx="330" cy="260" r="210" fill="url(#bgGlow)"/>
+
+  <!-- Main Storefront Window -->
+  <g filter="url(#softShadow)">
+    <rect x="92" y="56" width="440" height="422" rx="18" fill="url(#cardGlass)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5"/>
+    <!-- Browser Top Bar -->
+    <circle cx="122" cy="82" r="5" fill="#d9cedf"/>
+    <circle cx="139" cy="82" r="5" fill="#d9cedf"/>
+    <circle cx="156" cy="82" r="5" fill="#d9cedf"/>
+    <rect x="230" y="74" width="160" height="16" rx="8" fill="#ece6f2"/>
+    <text x="310" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#6f6583">DUBAI DIGITAL STORE</text>
+    <rect x="468" y="75" width="42" height="14" rx="7" fill="#62508f"/>
+    <circle cx="502" cy="82" r="3" fill="#e5a7b1"/>
+
+    <!-- Hero Banner inside Card -->
+    <rect x="114" y="108" width="396" height="170" rx="12" fill="url(#bannerGrad)"/>
+    <!-- Architectural Arch Accent inside Banner -->
+    <path d="M368 278V176C368 145 393 120 424 120C455 120 480 145 480 176V278H368Z" fill="#ffffff" fill-opacity="0.16"/>
+    <path d="M388 278V192C388 172 404 156 424 156C444 156 460 172 460 192V278H388Z" fill="#ffffff" fill-opacity="0.22"/>
+    <circle cx="424" cy="186" r="18" fill="#ffffff" fill-opacity="0.32"/>
+
+    <text x="140" y="156" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#f7dfe8">NEW COLLECTION</text>
+    <text x="140" y="192" font-family="Manrope, sans-serif" font-size="28" font-weight="800" fill="#ffffff">Designed to</text>
+    <text x="140" y="226" font-family="Manrope, sans-serif" font-size="28" font-weight="800" fill="#ffffff">move business.</text>
+    <rect x="140" y="244" width="106" height="22" rx="11" fill="#ffffff"/>
+    <text x="193" y="258.5" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" fill="#34274f">Shop Now  →</text>
+
+    <!-- 3 Product Cards -->
+    <rect x="114" y="294" width="122" height="130" rx="10" fill="#f5f2f8" stroke="#ebe5f0"/>
+    <rect x="124" y="304" width="102" height="72" rx="7" fill="url(#prodA)"/>
+    <circle cx="175" cy="340" r="18" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="124" y="387" width="66" height="8" rx="4" fill="#3a334e"/>
+    <rect x="124" y="401" width="40" height="7" rx="3.5" fill="#b65a86"/>
+
+    <rect x="251" y="294" width="122" height="130" rx="10" fill="#f5f2f8" stroke="#ebe5f0"/>
+    <rect x="261" y="304" width="102" height="72" rx="7" fill="url(#prodB)"/>
+    <rect x="296" y="320" width="32" height="40" rx="16" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="261" y="387" width="74" height="8" rx="4" fill="#3a334e"/>
+    <rect x="261" y="401" width="44" height="7" rx="3.5" fill="#b65a86"/>
+
+    <rect x="388" y="294" width="122" height="130" rx="10" fill="#f5f2f8" stroke="#ebe5f0"/>
+    <rect x="398" y="304" width="102" height="72" rx="7" fill="url(#prodC)"/>
+    <path d="M449 318L470 356H428L449 318Z" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="398" y="387" width="60" height="8" rx="4" fill="#3a334e"/>
+    <rect x="398" y="401" width="48" height="7" rx="3.5" fill="#b65a86"/>
+
+    <!-- Footer Status Bar -->
+    <line x1="114" y1="440" x2="510" y2="440" stroke="#e8e2ee"/>
+    <circle cx="122" cy="458" r="4.5" fill="#6d9d7e"/>
+    <text x="135" y="461.5" font-family="DM Sans, sans-serif" font-size="10.5" font-weight="600" fill="#5e5870">Secure checkout &amp; UAE payment gateways ready</text>
+    <text x="498" y="462" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="800" fill="#62508f">AED •••</text>
+  </g>
+
+  <!-- Floating Badge Top Right -->
+  <g filter="url(#pillShadow)">
+    <rect x="404" y="28" width="194" height="50" rx="10" fill="#ffffff"/>
+    <circle cx="428" cy="53" r="12" fill="#f7e8ef"/>
+    <text x="428" y="57.5" text-anchor="middle" font-size="13" fill="#b65a86">✦</text>
+    <text x="448" y="49" font-family="Manrope, sans-serif" font-size="11.5" font-weight="800" fill="#231f3a">Conversion-First</text>
+    <text x="448" y="64" font-family="DM Sans, sans-serif" font-size="10" fill="#6f6a80">Tailored UX &amp; Checkout</text>
+  </g>
+
+  <!-- Floating Metric Card Bottom Left -->
+  <g filter="url(#pillShadow)">
+    <rect x="34" y="378" width="196" height="82" rx="12" fill="#231f3d" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="52" y="402" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#d88bad">PERFORMANCE</text>
+    <text x="52" y="432" font-family="Manrope, sans-serif" font-size="22" font-weight="800" fill="#ffffff">99.9% Fast</text>
+    <text x="52" y="447" font-family="DM Sans, sans-serif" font-size="10" fill="#c7c1d8">Mobile-ready &amp; SEO built</text>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Enterprise Web Application and Business Software Showcase">
+  <defs>
+    <linearGradient id="bgLav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2eff8"/>
+      <stop offset="100%" stop-color="#f8eff4"/>
+    </linearGradient>
+    <linearGradient id="brandBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b66b88"/>
+      <stop offset="55%" stop-color="#76518a"/>
+      <stop offset="100%" stop-color="#51447e"/>
+    </linearGradient>
+    <filter id="deviceShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2b1e3b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="22" fill="url(#bgLav)"/>
+  <circle cx="130" cy="95" r="120" fill="#a45b7d" fill-opacity="0.09"/>
+  <circle cx="680" cy="400" r="150" fill="#57447f" fill-opacity="0.1"/>
+
+  <!-- Browser / Web App Window -->
+  <g filter="url(#deviceShadow)" transform="translate(52, 54)">
+    <rect width="630" height="390" rx="18" fill="#ffffff" stroke="#e8dfec"/>
+    <!-- Top Bar -->
+    <rect width="630" height="42" rx="18" fill="#f7f3f9"/>
+    <rect y="24" width="630" height="18" fill="#f7f3f9"/>
+    <circle cx="24" cy="21" r="5" fill="#d890ae"/>
+    <circle cx="42" cy="21" r="5" fill="#b49ad0"/>
+    <circle cx="60" cy="21" r="5" fill="#8f83b8"/>
+    <rect x="190" y="11" width="250" height="20" rx="10" fill="#ffffff" stroke="#e7dfeb"/>
+    <text x="315" y="25" text-anchor="middle" fill="#827889" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="600">portal.arabinfotec.ae/workspace</text>
+
+    <!-- Sidebar inside Web App -->
+    <rect x="0" y="42" width="136" height="348" fill="#322542"/>
+    <text x="22" y="76" fill="#ffffff" font-family="Manrope, Arial, sans-serif" font-size="15" font-weight="800">arabinfotec.</text>
+    <rect x="16" y="98" width="104" height="32" rx="8" fill="url(#brandBar)"/>
+    <text x="30" y="118" fill="#ffffff" font-family="DM Sans, Arial, sans-serif" font-size="11.5" font-weight="700">Overview</text>
+    <text x="30" y="152" fill="#cbbcd1" font-family="DM Sans, Arial, sans-serif" font-size="11.5">Operations</text>
+    <text x="30" y="182" fill="#cbbcd1" font-family="DM Sans, Arial, sans-serif" font-size="11.5">Real Estate</text>
+    <text x="30" y="212" fill="#cbbcd1" font-family="DM Sans, Arial, sans-serif" font-size="11.5">Finance</text>
+    <text x="30" y="242" fill="#cbbcd1" font-family="DM Sans, Arial, sans-serif" font-size="11.5">Automations</text>
+
+    <!-- Main Dashboard Content -->
+    <text x="164" y="80" fill="#2d223b" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="800">Enterprise Operations Portal</text>
+    <text x="164" y="99" fill="#7c7287" font-family="DM Sans, Arial, sans-serif" font-size="11.5">Real-time workflow automation across UAE branches</text>
+
+    <!-- 3 Metric Cards -->
+    <rect x="164" y="116" width="136" height="74" rx="12" fill="#faf7fa" stroke="#ece4ee"/>
+    <text x="178" y="138" fill="#7d7287" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="600">Workflows Automated</text>
+    <text x="178" y="168" fill="#2d223b" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="800">1,284</text>
+
+    <rect x="314" y="116" width="136" height="74" rx="12" fill="#faf7fa" stroke="#ece4ee"/>
+    <text x="328" y="138" fill="#7d7287" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="600">API Response</text>
+    <text x="328" y="168" fill="#a45b7d" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="800">42 ms</text>
+
+    <rect x="464" y="116" width="136" height="74" rx="12" fill="#faf7fa" stroke="#ece4ee"/>
+    <text x="478" y="138" fill="#7d7287" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="600">Team Efficiency</text>
+    <text x="478" y="168" fill="#57447f" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="800">+62%</text>
+
+    <!-- Revenue & Growth Chart Area -->
+    <rect x="164" y="206" width="436" height="160" rx="14" fill="#ffffff" stroke="#ece4ee"/>
+    <text x="182" y="232" fill="#2d223b" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="800">Quarterly Digital Growth</text>
+    <path d="M184 332 C230 326, 265 294, 310 298 C355 302, 390 264, 435 268 C480 272, 520 238, 576 234" fill="none" stroke="url(#brandBar)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="310" cy="298" r="5" fill="#b66b88" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="435" cy="268" r="5" fill="#76518a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="576" cy="234" r="6" fill="#51447e" stroke="#ffffff" stroke-width="2"/>
+  </g>
+
+  <!-- Overlapping Floating Status Card -->
+  <g filter="url(#deviceShadow)" transform="translate(556, 294)">
+    <rect width="194" height="130" rx="16" fill="#ffffff" stroke="#eae1ed"/>
+    <rect x="16" y="16" width="162" height="28" rx="8" fill="#f6edf2"/>
+    <text x="97" y="34" text-anchor="middle" fill="#a45b7d" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="800">CUSTOM ERP &amp; CRM</text>
+    <text x="18" y="68" fill="#2d223b" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="800">Cloud Synced</text>
+    <text x="18" y="88" fill="#7c7287" font-family="DM Sans, Arial, sans-serif" font-size="11">Role-based access &amp;</text>
+    <text x="18" y="104" fill="#7c7287" font-family="DM Sans, Arial, sans-serif" font-size="11">automated reporting</text>
+  </g>
+</svg>

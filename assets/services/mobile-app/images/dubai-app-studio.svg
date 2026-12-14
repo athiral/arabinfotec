@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" role="img" aria-label="Dubai Mobile and Web App Development Studio Illustration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b203a"/>
+      <stop offset="52%" stop-color="#483354"/>
+      <stop offset="100%" stop-color="#3c315b"/>
+    </linearGradient>
+    <linearGradient id="roseViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c97b9a"/>
+      <stop offset="55%" stop-color="#875a9a"/>
+      <stop offset="100%" stop-color="#5a4989"/>
+    </linearGradient>
+    <linearGradient id="softGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d890ae" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#57447f" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#170d26" flood-opacity="0.45"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1a0f2b" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="880" height="540" rx="24" fill="url(#bgGrad)"/>
+
+  <!-- Ambient orbs & grid -->
+  <circle cx="720" cy="110" r="190" fill="url(#softGlow)"/>
+  <circle cx="150" cy="460" r="160" fill="#a45b7d" fill-opacity="0.16"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="120" x2="880" y2="120"/>
+    <line x1="0" y1="240" x2="880" y2="240"/>
+    <line x1="0" y1="360" x2="880" y2="360"/>
+    <line x1="200" y1="0" x2="200" y2="540"/>
+    <line x1="440" y1="0" x2="440" y2="540"/>
+    <line x1="680" y1="0" x2="680" y2="540"/>
+  </g>
+
+  <!-- Subtle Dubai Skyline Silhouette at bottom -->
+  <g fill="#ffffff" fill-opacity="0.055">
+    <rect x="40" y="420" width="38" height="120" rx="2"/>
+    <rect x="90" y="385" width="46" height="155" rx="2"/>
+    <rect x="150" y="405" width="34" height="135" rx="2"/>
+    <polygon points="212,540 220,255 224,205 228,255 236,540"/>
+    <rect x="255" y="395" width="42" height="145" rx="2"/>
+    <rect x="315" y="430" width="52" height="110" rx="2"/>
+    <rect x="610" y="410" width="40" height="130" rx="2"/>
+    <rect x="665" y="375" width="48" height="165" rx="2"/>
+    <rect x="730" y="400" width="36" height="140" rx="2"/>
+    <rect x="780" y="430" width="56" height="110" rx="2"/>
+  </g>
+
+  <!-- Connecting Orbital Ring -->
+  <ellipse cx="440" cy="275" rx="310" ry="135" fill="none" stroke="url(#roseViolet)" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.55" transform="rotate(-8 440 275)"/>
+
+  <!-- Left Floating Card: UX Architecture -->
+  <g filter="url(#softShadow)" transform="translate(56, 108)">
+    <rect width="210" height="146" rx="16" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.22"/>
+    <circle cx="28" cy="28" r="10" fill="#d387a7" fill-opacity="0.28"/>
+    <circle cx="28" cy="28" r="4.5" fill="#e5a7c0"/>
+    <text x="48" y="32" fill="#f3e9f2" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="700">UI / UX Blueprint</text>
+    <rect x="20" y="52" width="170" height="28" rx="8" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="28" y="61" width="76" height="9" rx="4.5" fill="#e5a7c0" fill-opacity="0.8"/>
+    <rect x="144" y="59" width="36" height="13" rx="6.5" fill="url(#roseViolet)"/>
+    <rect x="20" y="92" width="78" height="36" rx="8" fill="#ffffff" fill-opacity="0.09"/>
+    <rect x="112" y="92" width="78" height="36" rx="8" fill="#ffffff" fill-opacity="0.09"/>
+    <rect x="30" y="104" width="44" height="6" rx="3" fill="#ffffff" fill-opacity="0.5"/>
+    <rect x="30" y="115" width="28" height="5" rx="2.5" fill="#d387a7" fill-opacity="0.7"/>
+    <rect x="122" y="104" width="48" height="6" rx="3" fill="#ffffff" fill-opacity="0.5"/>
+    <rect x="122" y="115" width="32" height="5" rx="2.5" fill="#9e87cb" fill-opacity="0.8"/>
+  </g>
+
+  <!-- Center Hero Smartphone Mockup -->
+  <g filter="url(#cardShadow)" transform="translate(305, 52)">
+    <rect width="270" height="436" rx="36" fill="#1e162b" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+    <rect x="12" y="12" width="246" height="412" rx="26" fill="#fbf9fc"/>
+    <!-- Dynamic island -->
+    <rect x="95" y="22" width="80" height="16" rx="8" fill="#231932"/>
+
+    <!-- App Header -->
+    <text x="30" y="68" fill="#8b7f94" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">DUBAI DIGITAL HUB</text>
+    <text x="30" y="92" fill="#2d223b" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="800">Growth Suite</text>
+    <circle cx="224" cy="78" r="16" fill="url(#roseViolet)"/>
+    <text x="224" y="83" text-anchor="middle" fill="#ffffff" font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="800">A</text>
+
+    <!-- Gradient KPI Banner -->
+    <rect x="26" y="110" width="218" height="104" rx="16" fill="url(#roseViolet)"/>
+    <text x="42" y="136" fill="#f7e4ee" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="600">Active Monthly Users</text>
+    <text x="42" y="172" fill="#ffffff" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800">48,920</text>
+    <rect x="42" y="184" width="82" height="18" rx="9" fill="#ffffff" fill-opacity="0.2"/>
+    <text x="83" y="197" text-anchor="middle" fill="#ffffff" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700">+34.8% YoY</text>
+
+    <!-- Mini Analytics Chart -->
+    <rect x="26" y="228" width="218" height="102" rx="14" fill="#ffffff" stroke="#ede5ef"/>
+    <text x="40" y="250" fill="#3a2d47" font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="700">App Performance</text>
+    <text x="230" y="250" text-anchor="end" fill="#a45b7d" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700">99.98% Uptime</text>
+    <path d="M40 308 C72 304, 88 282, 114 286 C140 290, 158 265, 184 268 C206 271, 218 256, 230 258" fill="none" stroke="#a45b7d" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="184" cy="268" r="4.5" fill="#57447f" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="230" cy="258" r="4.5" fill="#a45b7d" stroke="#ffffff" stroke-width="2"/>
+
+    <!-- Action Rows -->
+    <rect x="26" y="344" width="104" height="58" rx="12" fill="#f6edf2"/>
+    <text x="40" y="368" fill="#a45b7d" font-family="Manrope, Arial, sans-serif" font-size="15" font-weight="800">iOS</text>
+    <text x="40" y="387" fill="#5b4d66" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="600">Swift &amp; Flutter</text>
+
+    <rect x="140" y="344" width="104" height="58" rx="12" fill="#f0edf7"/>
+    <text x="154" y="368" fill="#57447f" font-family="Manrope, Arial, sans-serif" font-size="15" font-weight="800">Web</text>
+    <text x="154" y="387" fill="#5b4d66" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="600">React &amp; Cloud</text>
+  </g>
+
+  <!-- Right Floating Card: Security & Cloud -->
+  <g filter="url(#softShadow)" transform="translate(612, 168)">
+    <rect width="212" height="164" rx="16" fill="#ffffff"/>
+    <rect x="18" y="18" width="38" height="38" rx="10" fill="#f6edf2"/>
+    <path d="M37 27 L46 31 V38 C46 43 42 47 37 49 C32 47 28 43 28 38 V31 Z" fill="none" stroke="#a45b7d" stroke-width="2.2" stroke-linejoin="round"/>
+    <text x="68" y="34" fill="#2d223b" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="800">Enterprise Ready</text>
+    <text x="68" y="50" fill="#7c7287" font-family="DM Sans, Arial, sans-serif" font-size="11">UAE Cloud &amp; API Scale</text>
+
+    <rect x="18" y="72" width="176" height="32" rx="8" fill="#faf7fa" stroke="#ece4ee"/>
+    <circle cx="34" cy="88" r="5" fill="#47a77b"/>
+    <text x="48" y="92" fill="#3c304a" font-family="DM Sans, Arial, sans-serif" font-size="11.5" font-weight="600">Zero-Downtime CI/CD</text>
+
+    <rect x="18" y="114" width="176" height="32" rx="8" fill="#faf7fa" stroke="#ece4ee"/>
+    <circle cx="34" cy="130" r="5" fill="#a45b7d"/>
+    <text x="48" y="134" fill="#3c304a" font-family="DM Sans, Arial, sans-serif" font-size="11.5" font-weight="600">End-to-End Encryption</text>
+  </g>
+
+  <!-- Bottom Left Badge -->
+  <g filter="url(#softShadow)" transform="translate(76, 338)">
+    <rect width="194" height="62" rx="14" fill="#ffffff"/>
+    <rect x="12" y="12" width="38" height="38" rx="10" fill="url(#roseViolet)"/>
+    <text x="31" y="36" text-anchor="middle" fill="#ffffff" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="800">7x</text>
+    <text x="62" y="29" fill="#2d223b" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="800">Faster Launch</text>
+    <text x="62" y="45" fill="#7c7287" font-family="DM Sans, Arial, sans-serif" font-size="11">Agile Sprint Delivery</text>
+  </g>
+</svg>

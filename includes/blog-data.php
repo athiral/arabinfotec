@@ -11,7 +11,7 @@ $blog_categories = [
     'digital-marketing' => 'Digital marketing',
 ];
 
-$blog_posts = [
+$default_blog_posts = [
     [
         'slug' => 'moving-beyond-spreadsheets-dubai-sme-operations',
         'title' => 'How Growing Businesses Know When It’s Time to Move Beyond Spreadsheets',
@@ -247,3 +247,128 @@ $blog_posts = [
         ],
     ],
 ];
+
+define('AIT_BLOG_DATA_FILE', __DIR__ . '/../data/blogs.json');
+
+/**
+ * Normalize a blog post record so every expected key exists.
+ */
+function ait_normalize_blog_post(array $post, array $categories): array {
+    $category = isset($post['category']) && isset($categories[$post['category']])
+        ? $post['category']
+        : 'web-design';
+
+    $status = (isset($post['status']) && $post['status'] === 'draft') ? 'draft' : 'published';
+
+    return [
+        'slug'             => (string)($post['slug'] ?? ''),
+        'title'            => (string)($post['title'] ?? ''),
+        'category'         => $category,
+        'category_label'   => strtoupper((string)($post['category_label'] ?? $categories[$category])),
+        'date'             => (string)($post['date'] ?? date('F d, Y')),
+        'read_time'        => (string)($post['read_time'] ?? '5 min read'),
+        'author'           => (string)($post['author'] ?? 'Arabinfotec Team'),
+        'image'            => (string)($post['image'] ?? 'assets/hero.webp'),
+        'image_alt'        => (string)($post['image_alt'] ?? ($post['title'] ?? 'Arabinfotec blog article')),
+        'excerpt'          => (string)($post['excerpt'] ?? ''),
+        'content'          => (string)($post['content'] ?? ''),
+        'meta_title'       => (string)($post['meta_title'] ?? ''),
+        'meta_description' => (string)($post['meta_description'] ?? ''),
+        'featured'         => !empty($post['featured']),
+        'status'           => $status,
+        'sections'         => is_array($post['sections'] ?? null) ? array_values($post['sections']) : [],
+    ];
+}
+
+/**
+ * Convert legacy structured sections array into HTML for the rich text editor.
+ */
+function ait_sections_to_html(array $sections): string {
+    $html = '';
+    foreach ($sections as $section) {
+        if (!empty($section['heading'])) {
+            $html .= '<h2>' . htmlspecialchars((string)$section['heading'], ENT_QUOTES, 'UTF-8') . '</h2>';
+        }
+        if (!empty($section['paragraphs']) && is_array($section['paragraphs'])) {
+            foreach ($section['paragraphs'] as $p) {
+                $html .= '<p>' . htmlspecialchars((string)$p, ENT_QUOTES, 'UTF-8') . '</p>';
+            }
+        }
+        if (!empty($section['bullets']) && is_array($section['bullets'])) {
+            $html .= '<ul>';
+            foreach ($section['bullets'] as $b) {
+                $html .= '<li>' . htmlspecialchars((string)$b, ENT_QUOTES, 'UTF-8') . '</li>';
+            }
+            $html .= '</ul>';
+        }
+    }
+    return $html;
+}
+
+/**
+ * Generate a URL-safe slug from a title.
+ */
+function ait_slugify(string $text): string {
+    $text = strtolower(trim($text));
+    $text = preg_replace('/[^a-z0-9]+/', '-', $text);
+    $text = trim((string)$text, '-');
+    return $text !== '' ? $text : 'blog-post-' . time();
+}
+
+/**
+ * Save all blog posts (published + drafts) to JSON storage.
+ */
+function ait_save_blog_posts(array $posts): bool {
+    global $blog_categories;
+    $dir = dirname(AIT_BLOG_DATA_FILE);
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+
+    $normalized = [];
+    foreach ($posts as $post) {
+        if (is_array($post)) {
+            $normalized[] = ait_normalize_blog_post($post, $blog_categories);
+        }
+    }
+
+    $json = json_encode($normalized, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($json === false) {
+        return false;
+    }
+
+    return @file_put_contents(AIT_BLOG_DATA_FILE, $json . "\n", LOCK_EX) !== false;
+}
+
+/**
+ * Load all blog posts (published + drafts) from JSON storage, seeding from defaults if needed.
+ */
+function ait_get_all_blog_posts(): array {
+    global $default_blog_posts, $blog_categories;
+
+    if (!file_exists(AIT_BLOG_DATA_FILE)) {
+        ait_save_blog_posts($default_blog_posts);
+    }
+
+    $raw = @file_get_contents(AIT_BLOG_DATA_FILE);
+    if ($raw !== false) {
+        $decoded = json_decode($raw, true);
+        if (is_array($decoded)) {
+            return array_map(
+                fn($p) => ait_normalize_blog_post($p, $blog_categories),
+                $decoded
+            );
+        }
+    }
+
+    return array_map(
+        fn($p) => ait_normalize_blog_post($p, $blog_categories),
+        $default_blog_posts
+    );
+}
+
+$all_blog_posts = ait_get_all_blog_posts();
+$blog_posts = array_values(array_filter(
+    $all_blog_posts,
+    fn($post) => ($post['status'] ?? 'published') === 'published'
+));

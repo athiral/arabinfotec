@@ -104,6 +104,7 @@ RewriteRule ^(.*)download-brochure(?:\.php)?$ %1/downloads/ait-brochure [R=301,L
 RewriteCond %{REQUEST_METHOD} !POST
 RewriteCond %{THE_REQUEST} \s+([^?\s]+)\.php[\s?] [NC]
 RewriteCond %{REQUEST_URI} !send-inquiry\.php$ [NC]
+RewriteCond %{REQUEST_URI} !send-service-inquiry\.php$ [NC]
 RewriteCond %{REQUEST_URI} !send-enquiry\.php$ [NC]
 RewriteCond %{REQUEST_URI} !send-brochure\.php$ [NC]
 RewriteCond %{REQUEST_URI} !download-brochure\.php$ [NC]
