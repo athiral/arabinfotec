@@ -1,34 +1,31 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Arabinfotec is a mobile app development company in Dubai, UAE, building custom mobile apps, web applications and business software.">
-  <title>Mobile App Development Company in Dubai, UAE | Arabinfotec</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<?php
+$page_title = 'Mobile App Development Company in Dubai, UAE | Arabinfotec';
+$page_description = 'Arabinfotec is a mobile app development company in Dubai, UAE, building custom mobile apps, web applications and business software.';
+$body_data_page = 'mobile-app';
+
+$extra_head = <<<'HTML'
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/services/mobile-app/css/style.css" rel="stylesheet">
-</head>
-<body id="top">
-<nav class="navbar navbar-expand-lg site-nav">
-  <div class="container">
-    <a class="navbar-brand" href="#top" aria-label="Arabinfotec home"><img src="assets/services/mobile-app/images/arabinfotec-logo.webp" alt="Arabinfotec"></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-        <li class="nav-item"><a class="nav-link" href="#development-process">Our Process</a></li>
-        <li class="nav-item"><a class="nav-link" href="#industries">Industries</a></li>
-        <li class="nav-item"><a class="nav-link" href="#technologies">Technologies</a></li>
-        <li class="nav-item"><a class="nav-link" href="#faq">FAQs</a></li>
-        <li class="nav-item ms-lg-2"><a class="btn btn-nav" href="#lead-form">Talk to Our Experts ↗</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
+<style>
+header a, footer.global-footer a, .brochure-modal-overlay a { color: inherit; text-decoration: none !important; }
+header a:hover, footer.global-footer a:hover { color: #a83c73; }
+header nav { display: flex; gap: 36px; }
+.hero { min-height: 0; }
+</style>
+HTML;
 
-<header class="hero">
+$extra_scripts = <<<'HTML'
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/services/mobile-app/js/script.js"></script>
+<script src="service-forms.js?v=1.1"></script>
+HTML;
+
+require_once __DIR__ . '/includes/header.php';
+?>
+<section class="hero">
   <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
   <div class="container position-relative">
     <div class="row align-items-center g-5">
@@ -69,10 +66,10 @@
       </div>
     </div>
   </div>
-</header>
+</section>
 
-<main class="section-space">
- <div class="container"><div class="row g-5">
+<div class="section-space">
+<div class="container"><div class="row g-5">
   <article class="col-lg-8">
    <section class="content-section intro-section reveal-on-scroll">
     <div class="section-kicker">YOUR DIGITAL DEVELOPMENT PARTNER</div>
@@ -204,13 +201,7 @@
    <div class="sidebar-cta"><span>✦</span><h3>Have an idea in mind?</h3><p>Let's discuss how the right technology can help your business grow.</p><a href="#lead-form">Start a conversation ↗</a></div>
   </div></aside>
  </div></div>
-</main>
-
-<footer class="site-footer"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
- <a class="footer-logo" href="#top"><img src="assets/services/mobile-app/images/arabinfotec-logo.webp" alt="Arabinfotec"></a>
- <p class="mb-0">© <span id="year"></span> Arabinfotec. All rights reserved.</p><a href="#top" class="back-top">Back to top ↑</a>
-</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/services/mobile-app/js/script.js"></script>
-<script src="service-forms.js?v=1.1"></script>
-</body></html>
+</div>
+<?php
+require_once __DIR__ . '/includes/footer.php';
+?>

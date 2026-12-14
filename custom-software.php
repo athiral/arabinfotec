@@ -1,13 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Arabinfotec develops custom software solutions in Dubai, UAE, designed around your business processes, operational requirements and growth objectives.">
-  <meta name="keywords" content="custom software development Dubai, software development company UAE, business automation, CRM, ERP">
-  <meta name="author" content="Arabinfotec">
-  <title>Custom Software Development in Dubai, UAE | Arabinfotec</title>
+<?php
+$page_title = 'Custom Software Development in Dubai, UAE | Arabinfotec';
+$page_description = 'Arabinfotec develops custom software solutions in Dubai, UAE, designed around your business processes, operational requirements and growth objectives.';
+$body_data_page = 'custom-software';
 
+$extra_head = <<<'HTML'
+<meta name="keywords" content="custom software development Dubai, software development company UAE, business automation, CRM, ERP">
+  <meta name="author" content="Arabinfotec">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -137,36 +135,23 @@
       .product-cta { padding:23px; }
     }
   </style>
-</head>
-<body>
-  <div class="top-strip py-2 d-none d-md-block">
-    <div class="container d-flex justify-content-between">
-      <span><i class="bi bi-geo-alt me-2"></i>Dubai, United Arab Emirates</span>
-      <span>Technology shaped around the way you work</span>
-    </div>
-  </div>
+<style>
+header a, footer.global-footer a, .brochure-modal-overlay a { color: inherit; text-decoration: none !important; }
+header a:hover, footer.global-footer a:hover { color: #a83c73; }
+header nav { display: flex; gap: 36px; }
+.hero { min-height: 0; }
+</style>
+HTML;
 
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="#" aria-label="Arabinfotec home">
-        <img src="assets/services/custom-software/arabinfotec-logo.webp" alt="Arabinfotec">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
-          <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
-          <li class="nav-item"><a class="nav-link" href="#process">Our Process</a></li>
-          <li class="nav-item"><a class="nav-link" href="#faq">FAQs</a></li>
-          <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm mt-2 mt-lg-0" href="#lead-form">Discuss Your Project <i class="bi bi-arrow-up-right ms-1"></i></a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+$extra_scripts = <<<'HTML'
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>var yEl = document.getElementById('year'); if (yEl) yEl.textContent = new Date().getFullYear();</script>
+  <script src="service-forms.js?v=1.1"></script>
+HTML;
 
-  <header class="hero">
+require_once __DIR__ . '/includes/header.php';
+?>
+<section class="hero">
     <div class="container">
       <div class="row align-items-center g-4">
         <div class="col-lg-7">
@@ -191,7 +176,7 @@
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
   <div class="trust-row py-4">
     <div class="container">
@@ -204,8 +189,7 @@
     </div>
   </div>
 
-  <main>
-    <section class="section-pad" id="overview">
+<section class="section-pad" id="overview">
       <div class="container">
         <div class="row g-5">
           <div class="col-lg-8 article-content">
@@ -441,36 +425,6 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <img class="footer-logo mb-3" src="assets/services/custom-software/arabinfotec-logo.webp" alt="Arabinfotec logo">
-          <p>Technology and digital solutions shaped around your business needs.</p>
-        </div>
-        <div class="col-6 col-lg-2">
-          <h5 class="text-white fs-6 mb-3">Quick Links</h5>
-          <p><a href="#overview">About</a></p><p><a href="#solutions">Solutions</a></p><p><a href="#process">Our Process</a></p><p><a href="#faq">FAQs</a></p>
-        </div>
-        <div class="col-6 col-lg-3">
-          <h5 class="text-white fs-6 mb-3">Our Services</h5>
-          <p><a href="#">UI/UX Design</a></p><p><a href="#">Custom Software</a></p><p><a href="#">E-Commerce</a></p><p><a href="#">Automation & Integrations</a></p>
-        </div>
-        <div class="col-lg-3">
-          <h5 class="text-white fs-6 mb-3">Get in Touch</h5>
-          <p><i class="bi bi-geo-alt me-2"></i>Dubai, UAE</p>
-          <p><i class="bi bi-envelope me-2"></i><a href="mailto:info@arabinfotec.com">info@arabinfotec.com</a></p>
-          <div class="d-flex gap-3 fs-5"><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a></div>
-        </div>
-      </div>
-      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2"><span>© <span id="year"></span> Arabinfotec. All rights reserved.</span><span>Custom Software Development in Dubai, UAE</span></div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="service-forms.js?v=1.1"></script>
-</body>
-</html>
+<?php
+require_once __DIR__ . '/includes/footer.php';
+?>

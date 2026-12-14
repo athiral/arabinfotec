@@ -1,46 +1,31 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Arabinfotec develops secure, responsive and scalable e-commerce websites in Dubai, designed to simplify selling and support business growth.">
-  <title>E-commerce Website Development in Dubai | Arabinfotec</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<?php
+$page_title = 'E-commerce Website Development in Dubai | Arabinfotec';
+$page_description = 'Arabinfotec develops secure, responsive and scalable e-commerce websites in Dubai, designed to simplify selling and support business growth.';
+$body_data_page = 'ecommerce';
+
+$extra_head = <<<'HTML'
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/services/ecommerce/css/style.css" rel="stylesheet">
-</head>
-<body id="top">
-  <div class="top-strip">
-    <div class="container d-flex justify-content-between align-items-center">
-      <span>Digital solutions that move your business forward</span>
-      <a href="#contact">Let’s discuss your project <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
+  <link href="assets/services/ecommerce/css/style.css?v=1.2" rel="stylesheet">
+<style>
+header a, footer.global-footer a, .brochure-modal-overlay a { color: inherit; text-decoration: none !important; }
+header a:hover, footer.global-footer a:hover { color: #a83c73; }
+header nav { display: flex; gap: 36px; }
+.hero { min-height: 0; }
+</style>
+HTML;
 
-  <nav class="navbar navbar-expand-lg main-nav">
-    <div class="container">
-      <a class="navbar-brand" href="#top" aria-label="Arabinfotec home">
-        <img src="assets/services/ecommerce/images/arabinfotec-logo.webp" alt="Arabinfotec">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNavigation">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#intro">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#process">Our Process</a></li>
-          <li class="nav-item"><a class="nav-link" href="#showcase">Our Work</a></li>
-          <li class="nav-item"><a class="nav-link" href="#faq">FAQs</a></li>
-          <li class="nav-item ms-lg-3"><a class="btn btn-primary-nav" href="#contact">Get in Touch <span>↗</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+$extra_scripts = <<<'HTML'
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/services/ecommerce/js/main.js"></script>
+  <script src="service-forms.js?v=1.1"></script>
+HTML;
 
-  <main>
-    <section class="hero-section">
+require_once __DIR__ . '/includes/header.php';
+?>
+<section class="hero-section">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
@@ -248,18 +233,6 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-      <a href="#top" class="footer-brand"><img src="assets/services/ecommerce/images/arabinfotec-logo.webp" alt="Arabinfotec"></a>
-      <p>© <span id="currentYear"></span> Arabinfotec. All rights reserved.</p>
-      <a href="#top" class="back-top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/services/ecommerce/js/main.js"></script>
-  <script src="service-forms.js?v=1.1"></script>
-</body>
-</html>
+<?php
+require_once __DIR__ . '/includes/footer.php';
+?>

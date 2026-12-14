@@ -1,13 +1,10 @@
-<!doctype html>
-<html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="Arabinfotec is a web design company in Dubai, UAE, creating responsive, SEO-ready websites that support business growth." name="description"/>
-  <title>
-   Web Design Company in Dubai, UAE | Arabinfotec
-  </title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+<?php
+$page_title = 'Web Design Company in Dubai, UAE | Arabinfotec';
+$page_description = 'Arabinfotec is a web design company in Dubai, UAE, creating responsive, SEO-ready websites that support business growth.';
+$body_data_page = 'web-development';
+
+$extra_head = <<<'HTML'
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
@@ -72,59 +69,29 @@
     .form-control,.form-select{padding:13px 14px;border:1px solid #e5e2eb;border-radius:7px;font-size:14px}
     .form-control:focus,.form-select:focus{border-color:#9b85c0;box-shadow:0 0 0 .2rem rgba(81,65,139,.1)}
     .contact-card label{font-size:13px;font-weight:700;margin-bottom:7px}
-    footer{padding:24px 0;background:#191629;color:#aaa5b8;font-size:13px}
-    footer a{color:#e6e1ef}
     @media(max-width:991.98px){.navbar-collapse{padding-top:15px}.nav-link{margin:5px 0}.hero{padding:70px 0}.section-pad{padding:65px 0}}
     @media(max-width:575.98px){.navbar-brand img{width:195px}.hero{padding:58px 0}.hero h1{font-size:2.5rem}.section-pad{padding:55px 0}.intro-card,.why-panel{padding:25px}.contact-card{padding:22px}.hero-meta{gap:12px}}
   </style>
- </head>
- <body>
-  <header class="site-header sticky-top">
-   <nav class="navbar navbar-expand-lg">
-    <div class="container">
-     <a aria-label="Arabinfotec home" class="navbar-brand" href="#">
-      <img alt="Arabinfotec" src="assets/services/web-development/arabinfotec-logo.png"/>
-     </a>
-     <button aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler border-0 shadow-none" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
-      <i class="bi bi-list fs-2">
-      </i>
-     </button>
-     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
-       <li class="nav-item">
-        <a class="nav-link" href="#intro">
-         About
-        </a>
-       </li>
-       <li class="nav-item">
-        <a class="nav-link" href="#why-us">
-         Why Arabinfotec
-        </a>
-       </li>
-       <li class="nav-item">
-        <a class="nav-link" href="#clients">
-         Our Clients
-        </a>
-       </li>
-       <li class="nav-item">
-        <a class="nav-link" href="#faq">
-         FAQs
-        </a>
-       </li>
-       <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-        <a class="btn btn-brand" href="#contact">
-         Discuss Your Project
-         <i class="bi bi-arrow-up-right ms-1">
-         </i>
-        </a>
-       </li>
-      </ul>
-     </div>
-    </div>
-   </nav>
-  </header>
-  <main>
-   <section class="hero">
+<style>
+header a, footer.global-footer a, .brochure-modal-overlay a { color: inherit; text-decoration: none !important; }
+header a:hover, footer.global-footer a:hover { color: #a83c73; }
+header nav { display: flex; gap: 36px; }
+.hero { min-height: 0; }
+</style>
+HTML;
+
+$extra_scripts = <<<'HTML'
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   var yEl = document.getElementById('year'); if (yEl) yEl.textContent = new Date().getFullYear();
+  </script>
+  <script src="service-forms.js?v=1.1"></script>
+HTML;
+
+require_once __DIR__ . '/includes/header.php';
+?>
+<section class="hero">
     <div class="container position-relative" style="z-index:1">
      <span class="eyebrow">
       Digital experiences that move business forward
@@ -484,29 +451,6 @@
      </div>
     </div>
    </section>
-  </main>
-  <footer>
-   <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-    <span>
-     &copy;
-     <span id="year">
-     </span>
-     Arabinfotec. All rights reserved.
-    </span>
-    <span>
-     <a href="#intro">
-      Back to top
-      <i class="bi bi-arrow-up">
-      </i>
-     </a>
-    </span>
-   </div>
-  </footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-  </script>
-  <script>
-   document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-  <script src="service-forms.js?v=1.1"></script>
- </body>
-</html>
+<?php
+require_once __DIR__ . '/includes/footer.php';
+?>
