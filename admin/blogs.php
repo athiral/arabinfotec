@@ -22,8 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!ait_admin_verify_csrf($submittedCsrf)) {
         $_SESSION['ait_admin_flash'] = 'Security token mismatch. Please try again.';
         $_SESSION['ait_admin_flash_type'] = 'error';
-        header('Location: ' . $adminBase . '/blogs');
-        exit;
+        ait_admin_redirect($adminBase . '/blogs');
     }
 
     $postAction = (string)($_POST['form_action'] ?? '');
@@ -37,8 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['ait_admin_flash'] = 'Could not delete blog post.';
             $_SESSION['ait_admin_flash_type'] = 'error';
         }
-        header('Location: ' . $adminBase . '/blogs');
-        exit;
+        ait_admin_redirect($adminBase . '/blogs');
     }
 
     if ($postAction === 'save') {
@@ -78,8 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $backUrl = $originalSlug !== ''
                 ? $adminBase . '/blogs?action=edit&slug=' . urlencode($originalSlug)
                 : $adminBase . '/blogs?action=new';
-            header('Location: ' . $backUrl);
-            exit;
+            ait_admin_redirect($backUrl);
         }
 
         $slug = ait_slugify($slugInput !== '' ? $slugInput : $title);
@@ -161,8 +158,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['ait_admin_flash_type'] = 'error';
         }
 
-        header('Location: ' . $adminBase . '/blogs');
-        exit;
+        ait_admin_redirect($adminBase . '/blogs');
     }
 }
 

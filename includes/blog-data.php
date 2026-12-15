@@ -552,24 +552,6 @@ function ait_get_all_blog_posts(): array {
     $pdo = ait_get_db();
     if ($pdo instanceof PDO) {
         try {
-            $count = (int)$pdo->query("SELECT COUNT(*) FROM `blogs`")->fetchColumn();
-            if ($count === 0) {
-                $seedList = $default_blog_posts;
-                if (file_exists(AIT_BLOG_DATA_FILE)) {
-                    $raw = @file_get_contents(AIT_BLOG_DATA_FILE);
-                    $decoded = $raw !== false ? json_decode($raw, true) : null;
-                    if (is_array($decoded) && !empty($decoded)) {
-                        $seedList = $decoded;
-                    }
-                }
-                // Insert in reverse order so ORDER BY id DESC preserves original order and puts new posts first
-                foreach (array_reverse($seedList) as $seedItem) {
-                    if (is_array($seedItem)) {
-                        ait_db_insert_post($pdo, ait_normalize_blog_post($seedItem, $blog_categories));
-                    }
-                }
-            }
-
             $rows = $pdo->query("SELECT * FROM `blogs` WHERE `is_deleted` = 0 ORDER BY `id` DESC")->fetchAll();
             return array_map(fn($r) => ait_row_to_blog_post($r, $blog_categories), $rows);
         } catch (Throwable $e) {

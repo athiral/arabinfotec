@@ -3,6 +3,21 @@
  * Admin Authentication & Session Helpers for Arabinfotec Blog Admin.
  */
 
+@ini_set('display_errors', '0');
+@ini_set('display_startup_errors', '0');
+@error_reporting(0);
+
+while (ob_get_level() > 0) {
+    @ob_end_clean();
+}
+ob_start(function (string $buffer): string {
+    return (string)preg_replace(
+        '/(<br\s*\/?>)?\s*<b>Warning<\/b>:\s*Module\s+"imagick"[^<]*?(line\s*<b>0<\/b>|<br\s*\/?>)?/i',
+        '',
+        $buffer
+    );
+});
+
 if (session_status() === PHP_SESSION_NONE) {
     $cookieParams = session_get_cookie_params();
     session_set_cookie_params([
@@ -34,10 +49,22 @@ function ait_admin_is_logged_in(): bool {
     return !empty($_SESSION['ait_admin_logged_in']) && $_SESSION['ait_admin_logged_in'] === true;
 }
 
+function ait_admin_redirect(string $url): void {
+    if (!headers_sent()) {
+        while (ob_get_level() > 0) {
+            @ob_end_clean();
+        }
+        header('Location: ' . $url);
+        exit;
+    }
+    $safeUrl = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    echo '<meta http-equiv="refresh" content="0;url=' . $safeUrl . '"><script>window.location.replace(' . json_encode($url) . ');</script>';
+    exit;
+}
+
 function ait_admin_require_login(): void {
     if (!ait_admin_is_logged_in()) {
-        header('Location: ' . ait_admin_base_path() . '/login');
-        exit;
+        ait_admin_redirect(ait_admin_base_path() . '/login');
     }
 }
 
